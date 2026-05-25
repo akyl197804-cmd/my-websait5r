@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Website</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#222;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      background:#fff;
+      padding:20px 0;
+    }
+
+    .nav-wrapper{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#222;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .menu a{
+      color:#555;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#28a745;
+    }
+
+    .btn{
+      background:#28a745;
+      color:#fff;
+      padding:12px 24px;
+      border-radius:6px;
+      display:inline-block;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#1f8938;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:#e8f8eb;
+      padding:80px 0;
+    }
+
+    .hero-wrapper{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+    }
+
+    .hero-text h1{
+      font-size:52px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#666;
+      margin-bottom:30px;
+      max-width:500px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:15px;
+    }
+
+    .btn-outline{
+      border:2px solid #28a745;
+      color:#28a745;
+      padding:10px 22px;
+      border-radius:6px;
+      transition:0.3s;
+    }
+
+    .btn-outline:hover{
+      background:#28a745;
+      color:#fff;
+    }
+
+    .hero-image{
+      flex:1;
+      text-align:center;
+    }
+
+    .hero-image img{
+      width:100%;
+      max-width:500px;
+    }
+
+    /* SERVICES */
+
+    .services{
+      padding:100px 0;
+      background:#fff;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#777;
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:#f9f9f9;
+      padding:40px 25px;
+      border-radius:16px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+      background:#28a745;
+      color:#fff;
+    }
+
+    .service-card h3{
+      margin:20px 0 15px;
+    }
+
+    .service-card p{
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .service-icon{
+      font-size:50px;
+    }
+
+    /* ABOUT */
+
+    .about{
+      padding:100px 0;
+      background:#f5f5f5;
+    }
+
+    .about-wrapper{
+      display:flex;
+      align-items:center;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .about-image{
+      flex:1;
+    }
+
+    .about-image img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .about-text p{
+      color:#666;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    /* MENU */
+
+    .menu-section{
+      padding:100px 0;
+      background:#fff;
+    }
+
+    .food-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .food-card{
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .food-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .food-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .food-content{
+      padding:20px;
+    }
+
+    .food-content h3{
+      margin-bottom:10px;
+    }
+
+    .food-content p{
+      color:#777;
+      font-size:14px;
+      margin-bottom:15px;
+    }
+
+    .price{
+      color:#28a745;
+      font-weight:700;
+      font-size:20px;
+    }
+
+    /* CHEFS */
+
+    .chefs{
+      padding:100px 0;
+      background:#f5f5f5;
+    }
+
+    .chef-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .chef-card{
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      text-align:center;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .chef-card img{
+      width:100%;
+      height:320px;
+      object-fit:cover;
+    }
+
+    .chef-info{
+      padding:20px;
+    }
+
+    .chef-info h3{
+      margin-bottom:10px;
+    }
+
+    .chef-info p{
+      color:#777;
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial{
+      padding:100px 0;
+      background:#fff;
+    }
+
+    .testimonial-box{
+      background:#e8f8eb;
+      border-radius:20px;
+      padding:50px;
+      display:flex;
+      align-items:center;
+      gap:30px;
+      flex-wrap:wrap;
+    }
+
+    .testimonial-box img{
+      width:120px;
+      height:120px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .testimonial-text{
+      flex:1;
+    }
+
+    .testimonial-text h3{
+      margin-bottom:10px;
+    }
+
+    .testimonial-text p{
+      color:#555;
+      line-height:1.8;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter{
+      padding:100px 0;
+      background:#28a745;
+      text-align:center;
+      color:#fff;
+    }
+
+    .newsletter h2{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .newsletter p{
+      margin-bottom:30px;
+    }
+
+    .newsletter form{
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .newsletter input{
+      padding:15px;
+      width:350px;
+      border:none;
+      border-radius:6px;
+      outline:none;
+    }
+
+    .newsletter button{
+      padding:15px 30px;
+      border:none;
+      border-radius:6px;
+      background:#111;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#111;
+      color:#fff;
+      padding:60px 0;
+    }
+
+    .footer-wrapper{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:40px;
+    }
+
+    .footer-col h3{
+      margin-bottom:20px;
+    }
+
+    .footer-col p,
+    .footer-col a{
+      color:#bbb;
+      line-height:2;
+      display:block;
+    }
+
+    .footer-col a:hover{
+      color:#fff;
+    }
+
+    @media(max-width:768px){
+
+      .hero-text h1{
+        font-size:38px;
+      }
+
+      .section-title h2{
+        font-size:32px;
+      }
+
+      .about-text h2{
+        font-size:34px;
+      }
+
+      .newsletter h2{
+        font-size:32px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="container nav-wrapper">
+
+      <div class="logo">Food</div>
+
+      <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <a href="#" class="btn">Order</a>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-wrapper">
+
+      <div class="hero-text">
+        <h1>Good Food & Taste For Daily Life</h1>
+
+        <p>
+          Healthy and delicious meals made by professional chefs.
+          Enjoy fresh ingredients and the best quality food.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="btn">Order Now</a>
+          <a href="#" class="btn-outline">Watch Video</a>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="3in1.png
+        alt="">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section class="services">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Best services for our customers</p>
+      </div>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🍴</div>
+          <h3>Quality Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">👨‍🍳</div>
+          <h3>Super Tasty</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about">
+
+    <div class="container about-wrapper">
+
+      <div class="about-image">
+        <img src="salat.jpg" alt="">
+      </div>
+
+      <div class="about-text">
+        <h2>The Best Enjoyable Place Around You</h2>
+
+        <p>
+          We provide healthy and fresh food every day with the best ingredients.
+          Our chefs create amazing dishes for breakfast, lunch and dinner.
+        </p>
+
+        <p>
+          Enjoy modern restaurant service with comfortable atmosphere and delicious meals.
+        </p>
+
+        <a href="#" class="btn">Learn More</a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MENU -->
+
+  <section class="menu-section">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Choose Your Taste</h2>
+        <p>Popular dishes from our menu</p>
+      </div>
+
+      <div class="food-grid">
+
+        <div class="food-card">
+          <img src="meat.jpg" alt="">
+          <div class="food-content">
+            <h3>Japanese Veggie</h3>
+            <p>Fresh vegetables with healthy ingredients.</p>
+            <span class="price">$14.00</span>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <img src="burger.jpg" alt="">
+          <div class="food-content">
+            <h3>Special Hamburger</h3>
+            <p>Juicy burger with cheese and sauce.</p>
+            <span class="price">$18.00</span>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <img src="sup.jpg" alt="">
+          <div class="food-content">
+            <h3>Japanese Noodles</h3>
+            <p>Traditional noodles with vegetables.</p>
+            <span class="price">$16.00</span>
+          </div>
+        </div>
+
+        <div class="food-card">
+          <img src="chiken.jpg" alt="">
+          <div class="food-content">
+            <h3>Chicken Meal</h3>
+            <p>Healthy chicken with fresh salad.</p>
+            <span class="price">$20.00</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CHEFS -->
+
+  <section class="chefs">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Meet Our Expert Chef</h2>
+        <p>Professional team members</p>
+      </div>
+
+      <div class="chef-grid">
+
+        <div class="chef-card">
+          <img src="shef1.jpg" alt="">
+          <div class="chef-info">
+            <h3>John Carter</h3>
+            <p>Main Chef</p>
+          </div>
+        </div>
+
+        <div class="chef-card">
+          <img src="shef ok.png" alt="">
+          <div class="chef-info">
+            <h3>Robert Fox</h3>
+            <p>Food Specialist</p>
+          </div>
+        </div>
+
+        <div class="chef-card">
+          <img src="shefmis.jpg" alt="">
+          <div class="chef-info">
+            <h3>Mary Smith</h3>
+            <p>Professional Chef</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIAL -->
+
+  <section class="testimonial">
+
+    <div class="container">
+
+      <div class="testimonial-box">
+
+        <img src="shed.png" alt="">
+
+        <div class="testimonial-text">
+          <h3>Jonson Roy</h3>
+
+          <p>
+            Amazing food and beautiful service. Everything was fresh,
+            delicious and professionally prepared. I will definitely come back again.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+
+  <section class="newsletter">
+
+    <div class="container">
+
+      <h2>Subscribe To Our Newsletter</h2>
+
+      <p>Get updates about our newest meals and offers</p>
+
+      <form>
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-wrapper">
+
+      <div class="footer-col">
+        <h3>Food</h3>
+        <p>Best restaurant and food delivery website.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Support</h3>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>food@example.com</p>
+        <p>+1 999 999 999</p>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
